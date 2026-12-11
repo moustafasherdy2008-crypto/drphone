@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a101e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dr Phone">
+<meta name="description" content="Dr Phone — دفتر صيانة الأجهزة، يعمل بدون إنترنت">
+<title>Dr Phone</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ============ splash ============ -->
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-center">
+    <img id="splashLogo" class="splash-mark-img" src="assets/mark.png" alt="" hidden>
+    <h1 class="splash-name" id="splashTitle">Dr Phone</h1>
+  </div>
+  <div class="splash-bottom" id="splashSub">Created by / Mostafa Sherdy</div>
+</div>
+
+<!-- ============ app ============ -->
+<div class="app" id="app" hidden>
+
+  <header class="topbar">
+    <div class="topbar-start">
+      <img class="brand-mark" src="assets/mark-tile.png" alt="">
+      <div class="topbar-titles">
+        <span class="topbar-brand">Dr Phone</span>
+        <span class="topbar-screen" id="topbarTitle">استلام جهاز</span>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnHome" type="button" aria-label="استلام جديد" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ---------- intake ---------- -->
+    <section class="view" id="view-intake" hidden>
+      <div class="hero">
+        <div class="hero-eyebrow">دفتر الصيانة</div>
+        <h1 class="hero-title">استلام جهاز جديد</h1>
+        <div class="hero-meta">
+          <span class="hero-chip" id="heroDate"></span>
+          <span class="hero-chip" id="heroIn"></span>
+        </div>
+      </div>
+
+      <form id="intakeForm" class="card form" autocomplete="off" novalidate>
+
+        <div class="field">
+          <label for="customer">اسم العميل <span class="req">*</span></label>
+          <input id="customer" name="customer" type="text" inputmode="text" placeholder="محمد أحمد" required>
+          <div class="err" id="err-customer" hidden>اكتب اسم العميل الأول</div>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr">
+        </div>
+
+        <div class="field">
+          <label for="device">الجهاز <span class="req">*</span></label>
+          <div class="combo">
+            <input id="device" name="device" type="text" inputmode="text" placeholder="اكتب أول حروف الموديل..." autocomplete="off" autocapitalize="off" spellcheck="false" required aria-autocomplete="list" aria-controls="deviceList">
+            <ul id="deviceList" class="combo-list" role="listbox" hidden></ul>
+          </div>
+          <div class="hint">اقتراحات فورية من الأجهزة اللي دخلت قبل كده ومن أشهر الموديلات.</div>
+          <div class="err" id="err-device" hidden>اكتب اسم الجهاز</div>
+        </div>
+
+        <div class="field">
+          <label for="faults">الأعطال</label>
+          <div class="chips" id="faultChips">
+            <button type="button" class="chip" data-fault="شاشة">شاشة</button>
+            <button type="button" class="chip" data-fault="بطارية">بطارية</button>
+            <button type="button" class="chip" data-fault="شحن">شحن</button>
+            <button type="button" class="chip" data-fault="كاميرا">كاميرا</button>
+            <button type="button" class="chip" data-fault="سماعة">سماعة</button>
+            <button type="button" class="chip" data-fault="مايك">مايك</button>
+            <button type="button" class="chip" data-fault="سوفت وير">سوفت وير</button>
+            <button type="button" class="chip" data-fault="ماء">ماء</button>
+          </div>
+          <textarea id="faults" name="faults" rows="3" placeholder="وصف العطل بالتفصيل..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="notes">ملاحظات</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="ملاحظات داخلية (اختياري)"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="receivedAt">تاريخ الاستلام</label>
+          <input id="receivedAt" name="receivedAt" type="date">
+        </div>
+
+        <div class="actions actions-sticky">
+          <button class="btn btn-primary btn-block" type="submit" id="btnSave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            حفظ واستخراج الكود
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ---------- list ---------- -->
+    <section class="view" id="view-list" hidden>
+      <div class="page-head">
+        <h2 class="page-title">كل الأجهزة</h2>
+        <span class="count-pill" id="listCount">0</span>
+      </div>
+
+      <div class="searchbar">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="listSearch" type="search" placeholder="اسم العميل، الكود، أو الموبايل" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+
+      <div class="segmented" id="statusFilter">
+        <button type="button" class="seg is-on" data-status="all">الكل</button>
+        <button type="button" class="seg" data-status="in">في الصيانة</button>
+        <button type="button" class="seg" data-status="delivered">تم التسليم</button>
+      </div>
+
+      <div class="list-meta" id="listMeta"></div>
+      <div id="deviceCards" class="cards"></div>
+
+      <div class="empty" id="listEmpty" hidden>
+        <svg class="empty-art" viewBox="0 0 120 120" fill="none">
+          <rect x="30" y="14" width="60" height="92" rx="12" stroke="#c9d2e3" stroke-width="3"/>
+          <rect x="52" y="20" width="16" height="4" rx="2" fill="#c9d2e3"/>
+          <rect x="42" y="42" width="16" height="16" rx="3" stroke="#22d3ee" stroke-width="3"/>
+          <rect x="64" y="42" width="14" height="14" rx="3" stroke="#c9d2e3" stroke-width="3"/>
+          <rect x="42" y="66" width="14" height="14" rx="3" stroke="#c9d2e3" stroke-width="3"/>
+          <path d="M64 66h6v6h-6zM72 76h6v6h-6z" fill="#22d3ee"/>
+          <circle cx="88" cy="86" r="18" fill="#0a101e"/>
+          <path d="M88 78v16M80 86h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h3 class="empty-title">لسه مفيش أجهزة</h3>
+        <p class="empty-sub">أول جهاز تستلمه، سجّله هنا وبياخد كود وQR على طول.</p>
+        <button class="btn btn-primary" type="button" data-go="intake">سجّل أول جهاز</button>
+      </div>
+    </section>
+
+    <!-- ---------- lookup ---------- -->
+    <section class="view" id="view-lookup" hidden>
+      <div class="card lookup">
+        <div class="lookup-head">
+          <div class="lookup-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 20.5h.01"/></svg>
+          </div>
+          <div>
+            <h2 class="lookup-title">هات الجهاز بالكود</h2>
+            <p class="lookup-sub">اكتب الكود اللي على الاستيكر</p>
+          </div>
+        </div>
+
+        <input id="lookupInput" class="lookup-input" type="text" inputmode="text" placeholder="MR-0001" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <div class="err" id="err-lookup" hidden>مفيش جهاز بالكود ده — راجع الكود أو جرّب الأرقام بس</div>
+        <button class="btn btn-primary btn-block" type="button" id="btnLookup">بحث</button>
+        <button class="btn btn-scan" type="button" id="btnScan" hidden>
+          <span class="scan-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg></span>
+          مسح الكود بالكاميرا
+        </button>
+        <p class="hint" id="scanNote" hidden>المسح بالكاميرا متاح على أندرويد كروم بس. على الآيفون اكتب الكود أو الصقه.</p>
+      </div>
+
+      <div class="recent" id="recentWrap" hidden>
+        <h3 class="section-title">آخر الأجهزة</h3>
+        <div id="recentCards" class="cards"></div>
+      </div>
+    </section>
+
+    <!-- ---------- device detail ---------- -->
+    <section class="view" id="view-device" hidden></section>
+
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab" type="button" data-go="intake">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span>استلام</span>
+    </button>
+    <button class="tab" type="button" data-go="list">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h11"/></svg></span>
+      <span>الأجهزة</span>
+    </button>
+    <button class="tab" type="button" data-go="lookup">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 20.5h.01"/></svg></span>
+      <span>كود</span>
+    </button>
+  </nav>
+</div>
+
+<!-- print-only sticker -->
+<div id="printArea" class="print-area" aria-hidden="true"></div>
+
+<!-- scan overlay -->
+<div id="scanOverlay" class="scan-overlay" hidden>
+  <div class="scan-box">
+    <video id="scanVideo" playsinline muted></video>
+    <div class="scan-frame"></div>
+    <p class="scan-msg" id="scanMsg">وجّه الكاميرا على كود الجهاز</p>
+    <button class="btn btn-ghost" type="button" id="btnScanCancel">إلغاء</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/devices-data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
